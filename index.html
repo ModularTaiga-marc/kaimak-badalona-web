@@ -1,30 +1,29 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="ca">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KAIMAK Badalona | Productos de Europa del Este | Próxima Apertura</title>
-    <meta name="description" content="KAIMAK: Tu tienda de productos rusos, ucranianos y de Europa del Este en Badalona. Pelmeni, smetana, kvas, pryaniki y más. Próxima apertura primavera 2026.">
-    <meta name="keywords" content="tienda rusa badalona, productos ucranianos barcelona, pelmeni, smetana, comida rusa, europa del este, alimentación eslava">
+    <title>KAIMAK Badalona | Productes d'Europa de l'Est | Propera Obertura</title>
+    <meta name="description" content="KAIMAK: La teva botiga de productes d'Europa de l'Est a Badalona. Pelmeni, smetana, kvas, pryaniki i més. Propera obertura primavera 2026.">
+    <meta name="keywords" content="botiga productes est badalona, alimentacio europa est barcelona, pelmeni, smetana, kvas">
 
-    <!-- Open Graph -->
-    <meta property="og:title" content="KAIMAK Badalona | Productos de Europa del Este">
-    <meta property="og:description" content="Los sabores de casa, ahora en Badalona. Pelmeni, smetana, kvas y más. Próxima apertura.">
+    <meta property="og:title" content="KAIMAK Badalona | Productes d'Europa de l'Est">
+    <meta property="og:description" content="Els sabors de casa, ara a Badalona. Pelmeni, smetana, kvas i més. Propera obertura.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://kaimakbadalona.com">
 
-    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
     <style>
         :root {
-            --primary: #C41E3A;
-            --primary-dark: #9A1830;
-            --secondary: #1E3A5F;
+            --primary: #8B4513;
+            --primary-dark: #6B3410;
+            --secondary: #2C3E50;
             --accent: #D4AF37;
             --cream: #FFFEF5;
+            --warm: #F5F0E8;
             --text: #2D2D2D;
             --text-light: #666;
             --white: #FFFFFF;
@@ -43,7 +42,6 @@
             line-height: 1.6;
         }
 
-        /* Language Toggle */
         .lang-toggle {
             position: fixed;
             top: 20px;
@@ -51,6 +49,10 @@
             z-index: 1000;
             display: flex;
             gap: 8px;
+            background: rgba(255,255,255,0.95);
+            padding: 8px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
         }
 
         .lang-btn {
@@ -62,6 +64,7 @@
             cursor: pointer;
             border-radius: 4px;
             transition: all 0.3s;
+            font-size: 0.9rem;
         }
 
         .lang-btn.active {
@@ -82,8 +85,8 @@
             justify-content: center;
             align-items: center;
             text-align: center;
-            padding: 40px 20px;
-            background: linear-gradient(135deg, var(--cream) 0%, #FFF9E6 100%);
+            padding: 60px 20px 40px;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--warm) 100%);
             position: relative;
         }
 
@@ -93,93 +96,115 @@
             top: 0;
             left: 0;
             right: 0;
-            height: 6px;
-            background: linear-gradient(90deg, var(--primary), var(--accent), var(--primary));
+            height: 4px;
+            background: var(--primary);
         }
 
         .logo {
-            margin-bottom: 20px;
+            margin-bottom: 30px;
         }
 
         .logo h1 {
             font-family: 'Playfair Display', serif;
-            font-size: 4rem;
+            font-size: 4.5rem;
             color: var(--primary);
-            letter-spacing: 4px;
+            letter-spacing: 6px;
             text-transform: uppercase;
+            font-weight: 700;
         }
 
         .logo-subtitle {
-            font-size: 1rem;
+            font-size: 1.1rem;
             color: var(--secondary);
-            letter-spacing: 6px;
+            letter-spacing: 8px;
             text-transform: uppercase;
-            margin-top: -5px;
+            margin-top: 5px;
         }
 
         .tagline {
             font-family: 'Playfair Display', serif;
-            font-size: 1.5rem;
+            font-size: 1.6rem;
             color: var(--secondary);
             margin: 30px 0;
             max-width: 600px;
+            font-style: italic;
         }
 
+        /* Product Images Grid */
         .products-preview {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
             gap: 15px;
-            margin: 30px 0;
-            max-width: 700px;
+            margin: 40px 0;
+            max-width: 800px;
+            width: 100%;
+            padding: 0 20px;
         }
 
-        .product-tag {
-            background: var(--white);
-            border: 1px solid #E0E0E0;
-            padding: 10px 20px;
-            border-radius: 30px;
-            font-size: 0.95rem;
-            color: var(--text);
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        .product-thumb {
+            aspect-ratio: 1;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
         }
 
-        .product-tag span {
-            margin-right: 8px;
+        .product-thumb:hover {
+            transform: scale(1.05);
+        }
+
+        .product-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Placeholder for real photos */
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #E8DFD5 0%, #D4C5B5 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            color: var(--text-light);
+            text-align: center;
+            padding: 10px;
         }
 
         /* Email Form */
         .signup-section {
             background: var(--white);
-            padding: 40px;
-            border-radius: 12px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            padding: 50px;
+            border-radius: 16px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.1);
             margin: 40px 0;
-            max-width: 500px;
+            max-width: 520px;
             width: 100%;
         }
 
         .signup-section h3 {
             font-family: 'Playfair Display', serif;
-            font-size: 1.5rem;
+            font-size: 1.6rem;
             color: var(--secondary);
-            margin-bottom: 10px;
+            margin-bottom: 15px;
         }
 
         .signup-section p {
             color: var(--text-light);
-            margin-bottom: 20px;
-            font-size: 0.95rem;
+            margin-bottom: 25px;
+            font-size: 1rem;
         }
 
         .form-group {
             display: flex;
-            gap: 10px;
+            gap: 12px;
         }
 
         .form-group input {
             flex: 1;
-            padding: 15px 20px;
+            padding: 16px 20px;
             border: 2px solid #E0E0E0;
             border-radius: 8px;
             font-size: 1rem;
@@ -193,7 +218,7 @@
         }
 
         .form-group button {
-            padding: 15px 30px;
+            padding: 16px 35px;
             background: var(--primary);
             color: var(--white);
             border: none;
@@ -211,8 +236,8 @@
 
         .opening-info {
             display: flex;
-            gap: 40px;
-            margin-top: 40px;
+            gap: 50px;
+            margin-top: 50px;
             flex-wrap: wrap;
             justify-content: center;
         }
@@ -220,17 +245,30 @@
         .info-item {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
             color: var(--secondary);
+            font-size: 1.1rem;
         }
 
-        .info-item .icon {
-            font-size: 1.5rem;
+        .info-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .info-icon svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--white);
         }
 
         /* Features Section */
         .features {
-            padding: 80px 20px;
+            padding: 100px 20px;
             background: var(--white);
         }
 
@@ -241,93 +279,114 @@
 
         .section-title {
             font-family: 'Playfair Display', serif;
-            font-size: 2.5rem;
+            font-size: 2.8rem;
             text-align: center;
             color: var(--secondary);
-            margin-bottom: 60px;
+            margin-bottom: 70px;
         }
 
         .features-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 40px;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
         }
 
         .feature-card {
             text-align: center;
-            padding: 30px;
+            padding: 40px 30px;
         }
 
-        .feature-icon {
-            font-size: 3rem;
-            margin-bottom: 20px;
+        .feature-image {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .feature-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
         .feature-card h4 {
             font-family: 'Playfair Display', serif;
-            font-size: 1.3rem;
+            font-size: 1.4rem;
             color: var(--secondary);
-            margin-bottom: 10px;
+            margin-bottom: 15px;
         }
 
         .feature-card p {
             color: var(--text-light);
-            font-size: 0.95rem;
+            font-size: 1rem;
+            line-height: 1.7;
         }
 
         /* Products Section */
         .products {
-            padding: 80px 20px;
-            background: linear-gradient(135deg, #F8F6F0 0%, var(--cream) 100%);
+            padding: 100px 20px;
+            background: var(--warm);
         }
 
         .products-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-            gap: 25px;
-            max-width: 900px;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
             margin: 0 auto;
         }
 
         .product-card {
             background: var(--white);
-            border-radius: 12px;
-            padding: 25px 15px;
-            text-align: center;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
             transition: transform 0.3s, box-shadow 0.3s;
         }
 
         .product-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
         }
 
-        .product-card .emoji {
-            font-size: 2.5rem;
-            margin-bottom: 15px;
+        .product-image {
+            height: 140px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px;
+            text-align: center;
         }
 
         .product-card h5 {
             font-family: 'Playfair Display', serif;
-            font-size: 1.1rem;
+            font-size: 1.2rem;
             color: var(--secondary);
-            margin-bottom: 8px;
+            margin-bottom: 10px;
         }
 
         .product-card ul {
             list-style: none;
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             color: var(--text-light);
         }
 
         .product-card li {
-            margin: 4px 0;
+            margin: 5px 0;
         }
 
         /* About Section */
         .about {
-            padding: 80px 20px;
+            padding: 100px 20px;
             background: var(--secondary);
             color: var(--white);
         }
@@ -341,9 +400,31 @@
             color: var(--white);
         }
 
+        .about-content {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 50px;
+            align-items: center;
+            text-align: left;
+        }
+
+        .founder-photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .founder-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
         .about-text {
             font-size: 1.1rem;
-            line-height: 1.8;
+            line-height: 1.9;
             opacity: 0.9;
         }
 
@@ -353,31 +434,46 @@
 
         .founder-name {
             font-family: 'Playfair Display', serif;
-            font-size: 1.3rem;
+            font-size: 1.4rem;
             color: var(--accent);
-            margin-top: 30px;
+            margin-top: 20px;
         }
 
-        .languages {
+        .founder-title {
+            opacity: 0.7;
+            font-style: italic;
+        }
+
+        .languages-spoken {
             margin-top: 30px;
             padding-top: 30px;
             border-top: 1px solid rgba(255,255,255,0.2);
+            text-align: center;
         }
 
-        .languages p {
-            font-size: 0.95rem;
+        .languages-spoken p {
+            font-size: 1rem;
             opacity: 0.8;
         }
 
-        .lang-flags {
-            font-size: 1.5rem;
-            margin-top: 10px;
-            letter-spacing: 10px;
+        .lang-list {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .lang-item {
+            background: rgba(255,255,255,0.1);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.95rem;
         }
 
         /* Contact Section */
         .contact {
-            padding: 80px 20px;
+            padding: 100px 20px;
             background: var(--cream);
         }
 
@@ -385,26 +481,38 @@
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 40px;
-            max-width: 900px;
+            max-width: 1000px;
             margin: 0 auto;
         }
 
         .contact-card {
             background: var(--white);
-            padding: 40px;
-            border-radius: 12px;
+            padding: 45px;
+            border-radius: 16px;
             text-align: center;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
         }
 
-        .contact-card .icon {
-            font-size: 2.5rem;
-            margin-bottom: 20px;
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--warm);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .contact-icon svg {
+            width: 28px;
+            height: 28px;
+            fill: var(--primary);
         }
 
         .contact-card h4 {
             font-family: 'Playfair Display', serif;
-            font-size: 1.3rem;
+            font-size: 1.4rem;
             color: var(--secondary);
             margin-bottom: 15px;
         }
@@ -423,18 +531,18 @@
         .contact-card p {
             color: var(--text-light);
             margin-top: 10px;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
         }
 
         .whatsapp-btn {
             display: inline-block;
             background: #25D366;
             color: var(--white) !important;
-            padding: 15px 30px;
+            padding: 15px 35px;
             border-radius: 30px;
             text-decoration: none !important;
             font-weight: 600;
-            margin-top: 10px;
+            margin-top: 15px;
             transition: background 0.3s;
         }
 
@@ -443,44 +551,50 @@
             text-decoration: none !important;
         }
 
+        /* Map placeholder */
+        .map-container {
+            height: 300px;
+            background: var(--warm);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
         /* Footer */
         footer {
             background: var(--text);
             color: var(--white);
-            padding: 40px 20px;
+            padding: 50px 20px;
             text-align: center;
         }
 
         footer p {
             opacity: 0.7;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
         }
 
-        .social-links {
-            margin: 20px 0;
-        }
-
-        .social-links a {
-            color: var(--white);
-            font-size: 1.5rem;
-            margin: 0 15px;
-            text-decoration: none;
-            opacity: 0.8;
-            transition: opacity 0.3s;
-        }
-
-        .social-links a:hover {
-            opacity: 1;
+        .footer-tagline {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            opacity: 0.9;
         }
 
         /* Responsive */
         @media (max-width: 768px) {
             .logo h1 {
-                font-size: 2.5rem;
+                font-size: 2.8rem;
+                letter-spacing: 4px;
             }
 
             .tagline {
-                font-size: 1.2rem;
+                font-size: 1.3rem;
+            }
+
+            .products-preview {
+                grid-template-columns: repeat(3, 1fr);
             }
 
             .form-group {
@@ -492,17 +606,17 @@
             }
 
             .signup-section {
-                padding: 30px 20px;
+                padding: 35px 25px;
                 margin: 30px 15px;
             }
 
             .opening-info {
                 flex-direction: column;
-                gap: 20px;
+                gap: 25px;
             }
 
             .section-title {
-                font-size: 2rem;
+                font-size: 2.2rem;
             }
 
             .lang-toggle {
@@ -510,26 +624,34 @@
                 right: 10px;
             }
 
-            .lang-btn {
-                padding: 6px 12px;
-                font-size: 0.9rem;
+            .about-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .founder-photo {
+                margin: 0 auto;
+            }
+
+            .about-text {
+                text-align: center;
             }
         }
 
-        /* Russian text class */
+        /* Language switching */
         .ru { display: none; }
-        body.lang-ru .es { display: none; }
+        body.lang-ru .ca { display: none; }
         body.lang-ru .ru { display: block; }
         body.lang-ru .ru-inline { display: inline; }
-        body.lang-ru .es-inline { display: none; }
+        body.lang-ru .ca-inline { display: none; }
         .ru-inline { display: none; }
     </style>
 </head>
 <body>
     <!-- Language Toggle -->
     <div class="lang-toggle">
-        <button class="lang-btn active" onclick="setLang('es')">ES</button>
-        <button class="lang-btn" onclick="setLang('ru')">РУ</button>
+        <button class="lang-btn active" onclick="setLang('ca')">Hola</button>
+        <button class="lang-btn" onclick="setLang('ru')">Привет</button>
     </div>
 
     <!-- Hero Section -->
@@ -539,28 +661,41 @@
             <p class="logo-subtitle">BADALONA</p>
         </div>
 
-        <p class="tagline es">Productos de Europa del Este en tu barrio</p>
+        <p class="tagline ca">Productes d'Europa de l'Est al teu barri</p>
         <p class="tagline ru">Продукты Восточной Европы в твоём районе</p>
 
+        <!-- Product thumbnails - replace with real photos -->
         <div class="products-preview">
-            <span class="product-tag"><span>🥟</span> Pelmeni</span>
-            <span class="product-tag"><span>🥛</span> Smetana</span>
-            <span class="product-tag"><span>🍞</span> <span class="es-inline">Pan de centeno</span><span class="ru-inline">Ржаной хлеб</span></span>
-            <span class="product-tag"><span>🥒</span> <span class="es-inline">Encurtidos</span><span class="ru-inline">Соленья</span></span>
-            <span class="product-tag"><span>🍬</span> Pryaniki</span>
-            <span class="product-tag"><span>🍺</span> Kvas</span>
+            <div class="product-thumb">
+                <div class="photo-placeholder">Pelmeni</div>
+            </div>
+            <div class="product-thumb">
+                <div class="photo-placeholder">Smetana</div>
+            </div>
+            <div class="product-thumb">
+                <div class="photo-placeholder">Pa de sègol</div>
+            </div>
+            <div class="product-thumb">
+                <div class="photo-placeholder">Encurtits</div>
+            </div>
+            <div class="product-thumb">
+                <div class="photo-placeholder">Pryaniki</div>
+            </div>
+            <div class="product-thumb">
+                <div class="photo-placeholder">Kvas</div>
+            </div>
         </div>
 
         <div class="signup-section">
-            <h3 class="es">¿Quieres saber cuándo abrimos?</h3>
+            <h3 class="ca">Vols saber quan obrim?</h3>
             <h3 class="ru">Хотите узнать, когда мы откроемся?</h3>
-            <p class="es">Déjanos tu email y te avisamos el día de la apertura</p>
+            <p class="ca">Deixa'ns el teu email i t'avisem el dia de l'obertura</p>
             <p class="ru">Оставьте email и мы сообщим о дне открытия</p>
 
             <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" class="form-group">
-                <input type="email" name="email" placeholder="tu@email.com" required>
+                <input type="email" name="email" placeholder="el-teu@email.com" required>
                 <button type="submit">
-                    <span class="es-inline">Avísame</span>
+                    <span class="ca-inline">Avisa'm</span>
                     <span class="ru-inline">Сообщить</span>
                 </button>
             </form>
@@ -568,14 +703,18 @@
 
         <div class="opening-info">
             <div class="info-item">
-                <span class="icon">📅</span>
+                <div class="info-icon">
+                    <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"/></svg>
+                </div>
                 <span>
-                    <span class="es-inline">Apertura: Primavera 2026</span>
+                    <span class="ca-inline">Obertura: Primavera 2026</span>
                     <span class="ru-inline">Открытие: Весна 2026</span>
                 </span>
             </div>
             <div class="info-item">
-                <span class="icon">📍</span>
+                <div class="info-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                </div>
                 <span>Badalona, Barcelona</span>
             </div>
         </div>
@@ -584,39 +723,47 @@
     <!-- Features Section -->
     <section class="features">
         <div class="container">
-            <h2 class="section-title es">¿Por qué KAIMAK?</h2>
+            <h2 class="section-title ca">Per què KAIMAK?</h2>
             <h2 class="section-title ru">Почему КАЙМАК?</h2>
 
             <div class="features-grid">
                 <div class="feature-card">
-                    <div class="feature-icon">🏠</div>
-                    <h4 class="es">En tu barrio</h4>
+                    <div class="feature-image">
+                        <div class="photo-placeholder">Foto barri</div>
+                    </div>
+                    <h4 class="ca">Al teu barri</h4>
                     <h4 class="ru">В твоём районе</h4>
-                    <p class="es">Sin ir al centro de Barcelona. Cerca de casa, fácil y cómodo.</p>
+                    <p class="ca">Sense anar al centre de Barcelona. A prop de casa, fàcil i còmode.</p>
                     <p class="ru">Не нужно ехать в центр Барселоны. Рядом с домом, удобно.</p>
                 </div>
 
                 <div class="feature-card">
-                    <div class="feature-icon">🇪🇺</div>
-                    <h4 class="es">Calidad europea</h4>
+                    <div class="feature-image">
+                        <div class="photo-placeholder">Foto qualitat</div>
+                    </div>
+                    <h4 class="ca">Qualitat europea</h4>
                     <h4 class="ru">Европейское качество</h4>
-                    <p class="es">Importación directa desde Alemania y Polonia. Productos certificados.</p>
-                    <p class="ru">Прямой импорт из Германии и Польши. Сертифицированные продукты.</p>
+                    <p class="ca">Importació directa de la Unió Europea. Productes certificats.</p>
+                    <p class="ru">Прямой импорт из Евросоюза. Сертифицированные продукты.</p>
                 </div>
 
                 <div class="feature-card">
-                    <div class="feature-icon">💬</div>
-                    <h4 class="es">Tu idioma</h4>
+                    <div class="feature-image">
+                        <div class="photo-placeholder">Foto idiomes</div>
+                    </div>
+                    <h4 class="ca">El teu idioma</h4>
                     <h4 class="ru">Твой язык</h4>
-                    <p class="es">Te atendemos en ruso, español, ucraniano, kazajo y alemán.</p>
-                    <p class="ru">Обслуживаем на русском, испанском, украинском, казахском и немецком.</p>
+                    <p class="ca">T'atenem en diversos idiomes. Ens entendrem.</p>
+                    <p class="ru">Обслуживаем на разных языках. Мы поймём друг друга.</p>
                 </div>
 
                 <div class="feature-card">
-                    <div class="feature-icon">❤️</div>
-                    <h4 class="es">Sabor de casa</h4>
+                    <div class="feature-image">
+                        <div class="photo-placeholder">Foto nostàlgia</div>
+                    </div>
+                    <h4 class="ca">Sabor de casa</h4>
                     <h4 class="ru">Вкус дома</h4>
-                    <p class="es">Los productos que echas de menos. Los sabores de tu infancia.</p>
+                    <p class="ca">Els productes que trobes a faltar. Els sabors de la teva infantesa.</p>
                     <p class="ru">Продукты, которых не хватает. Вкусы твоего детства.</p>
                 </div>
             </div>
@@ -626,84 +773,104 @@
     <!-- Products Section -->
     <section class="products">
         <div class="container">
-            <h2 class="section-title es">Qué encontrarás</h2>
+            <h2 class="section-title ca">Què hi trobaràs</h2>
             <h2 class="section-title ru">Что ты найдёшь</h2>
 
             <div class="products-grid">
                 <div class="product-card">
-                    <div class="emoji">🥟</div>
-                    <h5 class="es">Congelados</h5>
-                    <h5 class="ru">Заморозка</h5>
-                    <ul>
-                        <li>Pelmeni</li>
-                        <li>Vareniki</li>
-                        <li>Blini</li>
-                        <li>Kotlety</li>
-                    </ul>
+                    <div class="product-image">
+                        <div class="photo-placeholder">Foto congelats</div>
+                    </div>
+                    <div class="product-info">
+                        <h5 class="ca">Congelats</h5>
+                        <h5 class="ru">Заморозка</h5>
+                        <ul>
+                            <li>Pelmeni</li>
+                            <li>Vareniki</li>
+                            <li>Blini</li>
+                            <li>Kotlety</li>
+                        </ul>
+                    </div>
                 </div>
 
                 <div class="product-card">
-                    <div class="emoji">🥛</div>
-                    <h5 class="es">Lácteos</h5>
-                    <h5 class="ru">Молочка</h5>
-                    <ul>
-                        <li>Smetana</li>
-                        <li>Tvorog</li>
-                        <li>Ryazhenka</li>
-                        <li>Kefir</li>
-                    </ul>
+                    <div class="product-image">
+                        <div class="photo-placeholder">Foto làctics</div>
+                    </div>
+                    <div class="product-info">
+                        <h5 class="ca">Làctics</h5>
+                        <h5 class="ru">Молочка</h5>
+                        <ul>
+                            <li>Smetana</li>
+                            <li>Tvorog</li>
+                            <li>Ryazhenka</li>
+                            <li>Kefir</li>
+                        </ul>
+                    </div>
                 </div>
 
                 <div class="product-card">
-                    <div class="emoji">🍬</div>
-                    <h5 class="es">Dulces</h5>
-                    <h5 class="ru">Сладости</h5>
-                    <ul>
-                        <li>Pryaniki</li>
-                        <li>Zefir</li>
-                        <li>Halva</li>
-                        <li>Konfety</li>
-                    </ul>
+                    <div class="product-image">
+                        <div class="photo-placeholder">Foto dolços</div>
+                    </div>
+                    <div class="product-info">
+                        <h5 class="ca">Dolços</h5>
+                        <h5 class="ru">Сладости</h5>
+                        <ul>
+                            <li>Pryaniki</li>
+                            <li>Zefir</li>
+                            <li>Halva</li>
+                            <li>Konfety</li>
+                        </ul>
+                    </div>
                 </div>
 
                 <div class="product-card">
-                    <div class="emoji">🥒</div>
-                    <h5 class="es">Encurtidos</h5>
-                    <h5 class="ru">Соленья</h5>
-                    <ul>
-                        <li class="es">Pepinillos</li>
-                        <li class="ru">Огурцы</li>
-                        <li class="es">Tomates</li>
-                        <li class="ru">Помидоры</li>
-                        <li>Sauerkraut</li>
-                        <li>Adjika</li>
-                    </ul>
+                    <div class="product-image">
+                        <div class="photo-placeholder">Foto encurtits</div>
+                    </div>
+                    <div class="product-info">
+                        <h5 class="ca">Encurtits</h5>
+                        <h5 class="ru">Соленья</h5>
+                        <ul>
+                            <li class="ca">Cogombres</li>
+                            <li class="ru">Огурцы</li>
+                            <li class="ca">Tomàquets</li>
+                            <li class="ru">Помидоры</li>
+                            <li>Sauerkraut</li>
+                        </ul>
+                    </div>
                 </div>
 
                 <div class="product-card">
-                    <div class="emoji">🍺</div>
-                    <h5 class="es">Bebidas</h5>
-                    <h5 class="ru">Напитки</h5>
-                    <ul>
-                        <li>Kvas</li>
-                        <li>Kompot</li>
-                        <li>Mors</li>
-                        <li class="es">Vodka</li>
-                        <li class="ru">Водка</li>
-                    </ul>
+                    <div class="product-image">
+                        <div class="photo-placeholder">Foto begudes</div>
+                    </div>
+                    <div class="product-info">
+                        <h5 class="ca">Begudes</h5>
+                        <h5 class="ru">Напитки</h5>
+                        <ul>
+                            <li>Kvas</li>
+                            <li>Kompot</li>
+                            <li>Mors</li>
+                        </ul>
+                    </div>
                 </div>
 
                 <div class="product-card">
-                    <div class="emoji">🥫</div>
-                    <h5 class="es">Conservas</h5>
-                    <h5 class="ru">Консервы</h5>
-                    <ul>
-                        <li class="es">Caviar</li>
-                        <li class="ru">Икра</li>
-                        <li>Shproty</li>
-                        <li>Tushonka</li>
-                        <li>Grechka</li>
-                    </ul>
+                    <div class="product-image">
+                        <div class="photo-placeholder">Foto conserves</div>
+                    </div>
+                    <div class="product-info">
+                        <h5 class="ca">Conserves</h5>
+                        <h5 class="ru">Консервы</h5>
+                        <ul>
+                            <li class="ca">Caviar</li>
+                            <li class="ru">Икра</li>
+                            <li>Shproty</li>
+                            <li>Grechka</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>
@@ -712,37 +879,49 @@
     <!-- About Section -->
     <section class="about">
         <div class="container">
-            <h2 class="section-title es">Sobre KAIMAK</h2>
+            <h2 class="section-title ca">Sobre KAIMAK</h2>
             <h2 class="section-title ru">О КАЙМАК</h2>
 
-            <div class="about-text">
-                <p class="es">
-                    <strong>KAIMAK</strong> nace de la nostalgia. De echar de menos los pelmeni de la abuela,
-                    la smetana auténtica, el pan de centeno que no encuentras en ningún supermercado español.
-                </p>
-                <p class="ru">
-                    <strong>КАЙМАК</strong> родился из ностальгии. Из тоски по бабушкиным пельменям,
-                    настоящей сметане, ржаному хлебу, которого не найдёшь ни в одном испанском супермаркете.
-                </p>
+            <div class="about-content">
+                <div class="founder-photo">
+                    <div class="photo-placeholder" style="background: rgba(255,255,255,0.1); color: #fff;">Foto Aliya</div>
+                </div>
+                <div class="about-text">
+                    <p class="ca">
+                        <strong>KAIMAK</strong> neix de la nostàlgia. De trobar a faltar els pelmeni de l'àvia,
+                        la smetana autèntica, el pa de sègol que no trobes a cap supermercat d'aquí.
+                    </p>
+                    <p class="ru">
+                        <strong>КАЙМАК</strong> родился из ностальгии. Из тоски по бабушкиным пельменям,
+                        настоящей сметане, ржаному хлебу, которого не найдёшь ни в одном местном супермаркете.
+                    </p>
 
-                <p class="es">
-                    Ubicada en Badalona, nuestra tienda sirve a la creciente comunidad de rusos, ucranianos,
-                    moldavos, kazajos, georgianos y armenios del área metropolitana de Barcelona.
-                </p>
-                <p class="ru">
-                    Расположенный в Бадалоне, наш магазин обслуживает растущую общину русских, украинцев,
-                    молдаван, казахов, грузин и армян в Барселоне.
-                </p>
+                    <p class="ca">
+                        Ubicada a Badalona, la nostra botiga serveix a la comunitat d'Europa de l'Est
+                        de l'àrea metropolitana de Barcelona.
+                    </p>
+                    <p class="ru">
+                        Расположенный в Бадалоне, наш магазин обслуживает общину из Восточной Европы
+                        в Барселоне и окрестностях.
+                    </p>
 
-                <p class="founder-name">Aliya Bakirova</p>
-                <p class="es" style="opacity: 0.8; font-style: italic;">Fundadora, originaria de Kazajistán</p>
-                <p class="ru" style="opacity: 0.8; font-style: italic;">Основательница, родом из Казахстана</p>
+                    <p class="founder-name">Aliya Bakirova</p>
+                    <p class="founder-title ca">Fundadora</p>
+                    <p class="founder-title ru">Основательница</p>
+                </div>
             </div>
 
-            <div class="languages">
-                <p class="es">Hablamos tu idioma:</p>
-                <p class="ru">Говорим на твоём языке:</p>
-                <div class="lang-flags">🇷🇺 🇺🇦 🇰🇿 🇪🇸 🇩🇪</div>
+            <div class="languages-spoken">
+                <p class="ca">Parlem el teu idioma</p>
+                <p class="ru">Говорим на твоём языке</p>
+                <div class="lang-list">
+                    <span class="lang-item">Català</span>
+                    <span class="lang-item">Castellano</span>
+                    <span class="lang-item">English</span>
+                    <span class="lang-item">Deutsch</span>
+                    <span class="lang-item ca-inline">I més...</span>
+                    <span class="lang-item ru-inline">И другие...</span>
+                </div>
             </div>
         </div>
     </section>
@@ -750,38 +929,46 @@
     <!-- Contact Section -->
     <section class="contact">
         <div class="container">
-            <h2 class="section-title es">Contacto</h2>
+            <h2 class="section-title ca">Contacte</h2>
             <h2 class="section-title ru">Контакты</h2>
 
             <div class="contact-grid">
                 <div class="contact-card">
-                    <div class="icon">💬</div>
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+                    </div>
                     <h4>WhatsApp</h4>
                     <a href="https://wa.me/34688950828" class="whatsapp-btn">
-                        <span class="es-inline">Escríbenos</span>
+                        <span class="ca-inline">Escriu-nos</span>
                         <span class="ru-inline">Написать</span>
                     </a>
                     <p>+34 688 950 828</p>
                 </div>
 
                 <div class="contact-card">
-                    <div class="icon">📧</div>
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                    </div>
                     <h4>Email</h4>
                     <a href="mailto:hola@kaimakbadalona.com">hola@kaimakbadalona.com</a>
-                    <p class="es">Te respondemos en 24h</p>
+                    <p class="ca">Et responem en 24h</p>
                     <p class="ru">Ответим в течение 24ч</p>
                 </div>
 
                 <div class="contact-card">
-                    <div class="icon">📍</div>
-                    <h4 class="es">Ubicación</h4>
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                    </div>
+                    <h4 class="ca">Ubicació</h4>
                     <h4 class="ru">Адрес</h4>
                     <p style="color: var(--text);">
                         Carrer Eduard Maristany<br>
                         08911 Badalona, Barcelona
                     </p>
-                    <p class="es" style="margin-top: 15px;">🚇 Metro L2 Badalona Pompeu Fabra</p>
-                    <p class="ru" style="margin-top: 15px;">🚇 Метро L2 Badalona Pompeu Fabra</p>
+                    <div class="map-container">
+                        <span class="ca">Mapa properament</span>
+                        <span class="ru">Карта скоро</span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -789,16 +976,9 @@
 
     <!-- Footer -->
     <footer>
-        <div class="social-links">
-            <a href="https://instagram.com/kaimakbadalona" target="_blank">📸</a>
-            <a href="https://t.me/kaimakbadalona" target="_blank">✈️</a>
-            <a href="https://wa.me/34688950828" target="_blank">💬</a>
-        </div>
-        <p>© 2026 KAIMAK Badalona</p>
-        <p style="margin-top: 10px; font-size: 0.8rem;">
-            <span class="es-inline">Los sabores de casa, ahora en Badalona</span>
-            <span class="ru-inline">Вкус дома теперь в Бадалоне</span>
-        </p>
+        <p class="footer-tagline ca">Els sabors de casa, ara a Badalona</p>
+        <p class="footer-tagline ru">Вкус дома теперь в Бадалоне</p>
+        <p>&copy; 2026 KAIMAK Badalona</p>
     </footer>
 
     <script>
@@ -814,13 +994,6 @@
         // Check saved language preference
         const savedLang = localStorage.getItem('kaimak-lang');
         if (savedLang === 'ru') {
-            setLang('ru');
-            document.querySelectorAll('.lang-btn')[1].classList.add('active');
-            document.querySelectorAll('.lang-btn')[0].classList.remove('active');
-        }
-
-        // Detect browser language
-        if (!savedLang && navigator.language.startsWith('ru')) {
             setLang('ru');
             document.querySelectorAll('.lang-btn')[1].classList.add('active');
             document.querySelectorAll('.lang-btn')[0].classList.remove('active');
