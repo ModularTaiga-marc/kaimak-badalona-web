@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /docs-internal-*
+
+User-agent: Googlebot
+Disallow: /docs-internal-*
+
+User-agent: Bingbot
+Disallow: /docs-internal-*

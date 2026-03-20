@@ -9,3 +9,9 @@ services:
       - path: /*
         name: Cache-Control
         value: public, max-age=3600
+      - path: /docs-internal-*
+        name: X-Robots-Tag
+        value: noindex, nofollow, noarchive
+      - path: /docs-internal-*
+        name: Cache-Control
+        value: private, no-cache, no-store
